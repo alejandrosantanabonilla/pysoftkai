@@ -1,0 +1,42 @@
+name: DistriMinDBSCAN CI
+
+# Trigger the workflow on pushes and pull requests to the main branch
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test:
+    name: Run Pytest
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Check out the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Install system-level MPI dependencies
+      - name: Install System MPI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openmpi-bin libopenmpi-dev
+
+      # 3. Setup Conda environment using your environment.yml
+      - name: Setup Miniconda
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: distrimin-dbscan
+          environment-file: environment.yml
+          python-version: "3.9"
+          auto-activate-base: false
+
+      # 4. Run the tests
+      # Note: `shell: bash -el {0}` is required for Conda environments to activate properly in GitHub Actions
+      - name: Test with pytest
+        shell: bash -el {0}
+        run: |
+          # Ensure the package directory is in the Python path
+          export PYTHONPATH=$PYTHONPATH:$(pwd)
+          pytest tests/ -v
