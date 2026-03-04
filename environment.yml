@@ -1,0 +1,15 @@
+name: distrimin-dbscan
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.9
+  - rdkit
+  - mpi4py
+  - numba
+  - numpy
+  - matplotlib
+  - tqdm
+  - pip
+  - pip:
+    - datasketch
