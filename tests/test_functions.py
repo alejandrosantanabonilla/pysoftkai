@@ -1,5 +1,5 @@
 import pytest
-from distrimin_dbscan.distrimin_dbscan import DistriMinDBSCAN
+from pysoftkai.distrimin_dbscan import DistriMinDBSCAN
 
 def test_smiles_to_fp():
     """Test that SMILES strings are correctly converted to fingerprints."""
