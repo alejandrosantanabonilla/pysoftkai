@@ -1,0 +1,16 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# User outputs (prevent uploading huge files)
+*.json
+*.png
+diverse_dataset.smi
+removed_duplicates.smi
+
+# Environment
+.env
+.venv
+env/
