@@ -28,7 +28,7 @@ We highly recommend using Conda to manage the C-level dependencies required for 
 
 **1. Clone the repository:**
 ```bash
-git clone la
+git clone https://github.com/alejandrosantanabonilla/pysoftkai.git
 cd pysoftkai
 ```
 
