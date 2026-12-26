@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distrimin-dbscan"
+version = "1.0.0"
+description = "Distributed MinHash-LSH DBSCAN for chemical libraries"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy",
+    "scipy",
+    "numba",
+    "mpi4py",
+    "rdkit",
+    "matplotlib",
+    "tqdm"
+]
+
+[project.scripts]
+distrimin-dbscan = "pysoftkai.distrimin_dbscan:main"
+
+[tool.setuptools]
+packages = ["pysoftkai"]
+
